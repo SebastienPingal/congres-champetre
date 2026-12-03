@@ -29,6 +29,7 @@ prisma/migrations/          # migrations, ordre = timeline du projet
 
 src/middleware.ts           # redirects / + protège /dashboard et /admin
 src/app/layout.tsx          # AuthProvider > QueryProvider (ordre important)
+src/app/fonts/              # polices auto-hébergées (next/font/local) — pas de next/font/google : un raté de Google Fonts cassait le build
 
 src/app/
 ├── page.tsx                # délégué au middleware

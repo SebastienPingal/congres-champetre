@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Cormorant_Garamond, Newsreader, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { BugReportBubble } from "@/features/bug-report/bug-report-bubble";
@@ -7,30 +7,35 @@ import { prisma } from "@/lib/prisma";
 import { isThemeId, type ThemeId } from "@/lib/themes";
 import "./globals.css";
 
-const manrope = Manrope({
+// Polices auto-hébergées (fichiers variables, sous-ensemble latin, dans ./fonts) :
+// next/font/google les téléchargeait à chaque build, et un raté de Google Fonts
+// suffisait à faire échouer le déploiement.
+const manrope = localFont({
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  src: [{ path: "./fonts/manrope-normal.woff2", weight: "200 800", style: "normal" }],
 });
 
-const jetbrains = JetBrains_Mono({
+const jetbrains = localFont({
   variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: [{ path: "./fonts/jetbrains-mono-normal.woff2", weight: "100 800", style: "normal" }],
 });
 
-const cormorant = Cormorant_Garamond({
+const cormorant = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/cormorant-garamond-normal.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "300 700", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
-const newsreader = Newsreader({
+const newsreader = localFont({
   variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/newsreader-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/newsreader-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
