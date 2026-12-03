@@ -66,6 +66,7 @@ src/lib/
 ├── participation-status.ts # isParticipationValidated() — validé = a payé OU ne doit rien (pur, client+serveur)
 ├── query-keys.ts           # factory typée pour React Query
 ├── secret-santa.ts         # drawSecretSanta() (mélange crypto + cycle unique) + vivier / verrou d'inscription (serveur)
+├── in-app-browser.ts       # detectInAppBrowser() (UA Messenger/Instagram/WebView…) — Google y refuse l'OAuth (pur)
 ├── helper.ts               # formatDateTimeRange (fr-FR) + getSpeakerLabel (conf. générale incluse)
 └── utils.ts                # cn() (clsx + tailwind-merge)
 
@@ -76,7 +77,8 @@ src/components/
 ├── admin/                  # composants admin (CLAUDE.md ici) — utilisent fetch direct
 ├── providers/              # AuthProvider, QueryProvider (CLAUDE.md ici)
 ├── navbar.tsx
-├── oauth-buttons.tsx
+├── oauth-buttons.tsx       # boutons Google/Discord/GitHub + InAppBrowserWarning
+├── in-app-browser-warning.tsx # bandeau « ouvrez dans Chrome/Safari » (WebView Messenger, Instagram…)
 ├── conference-form.tsx     # ⚠ référencé par features/conferences mais vit en components/
 ├── conference-edit-form.tsx       # ⚠ dupliqué avec features/conferences/conference-edit-form.tsx
 └── conference-delete-button.tsx   # ⚠ dupliqué avec features/conferences/conference-delete-button.tsx

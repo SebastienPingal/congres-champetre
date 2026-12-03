@@ -3,6 +3,7 @@
 import { signIn } from "next-auth/react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import { InAppBrowserWarning } from "@/components/in-app-browser-warning"
 
 interface OAuthButtonsProps {
   callbackUrl?: string
@@ -33,6 +34,8 @@ export function OAuthButtons({ callbackUrl = "/programme", isLoading, setIsLoadi
 
   return (
     <div className="space-y-3">
+      <InAppBrowserWarning />
+
       <Button
         type="button"
         variant="outline"
