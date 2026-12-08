@@ -66,6 +66,7 @@ src/lib/
 ├── participation-status.ts # isParticipationValidated() — validé = a payé OU ne doit rien (pur, client+serveur)
 ├── query-keys.ts           # factory typée pour React Query
 ├── secret-santa.ts         # drawSecretSanta() (mélange crypto + cycle unique) + vivier / verrou d'inscription (serveur)
+├── secret-santa-swap.ts    # échange ponctuel d'une attribution (B au hasard, non ouvert, sans noms) — via scripts/secret-santa-swap.ts
 ├── in-app-browser.ts       # detectInAppBrowser() (UA Messenger/Instagram/WebView…) — Google y refuse l'OAuth (pur)
 ├── helper.ts               # formatDateTimeRange (fr-FR) + getSpeakerLabel (conf. générale incluse)
 └── utils.ts                # cn() (clsx + tailwind-merge)

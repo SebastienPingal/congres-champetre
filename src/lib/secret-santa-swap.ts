@@ -15,7 +15,7 @@ import type { PrismaClient } from "@prisma/client"
  * Le cadeau du demandeur est refermé (revealedAt = null). Les résultats ne
  * contiennent que des compteurs, jamais de nom.
  *
- * Utilisé par `scripts/secret-santa-swap.ts` et par la route admin temporaire.
+ * Utilisé par `scripts/secret-santa-swap.ts`.
  */
 
 export class SecretSantaSwapError extends Error {}
